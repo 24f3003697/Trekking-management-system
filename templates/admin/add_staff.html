@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}Add New Staff{% endblock %}
+import datatime
+
+{% block content %}
+<div class="container mt-2">
+    <div class="border rounded p-4 bg-white">
+        <h2 class="mb-4">New Staff</h2>
+        <form method="POST" action="{{ url_for('add_staff')}}">
+            <label>Name</label>
+            <input type="text" name="name" class="form-control" required>
+
+            <label>Email</label>
+            <input type="email" name="email" class="form-control" required>
+
+            <label>Password</label>
+            <input type="password" name="password" class="form-control" required>
+
+            <label>Gender</label>
+            <select name="gender" class="form-control">
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+            </select>
+
+            <label>Phone</label>
+            <input type="text" name="phone" class="form-control" required>
+
+            <label>Years of Experience</label>
+            <input type="number" name="experience" class="form-control" required>
+
+            <br>
+
+        <button class="btn btn-success">
+            Add Staff
+        </button>
+
+        </form>
+    </div>
+</div>
+{% endblock%}

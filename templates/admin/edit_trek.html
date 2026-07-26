@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block title%}Edit{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="border rounded p-4 bg-white">
+    <h2>Edit Trek</h2>
+    <form method="POST">
+        <div class="row">
+            <div class="col mb-3">
+                <label>Trek Name</label>
+                <input type="text" class="form-control" name="name" value="{{ trek.name }}" required>
+                <label>Location</label>
+                <input type="text" class="form-control" name="location" value="{{ trek.location }}" required>
+                <label>Duration</label>
+                <input type="number" class="form-control" name="duration" value="{{ trek.duration }}" required>
+                <label>Price</label>
+                <input type="number" class="form-control" name="price" value="{{ trek.price }}" required>
+                <label class="form-label">Difficulty</label>
+                <select  name="difficulty_level" class="form-select">
+                    <option value="Easy">Easy</option>
+                    <option value="Hard">Hard</option>
+                    <option value="Moderate">Moderate</option>
+                </select>
+            </div>
+            <div class="col mb-3">
+                <label>Start_Date</label>
+                <input type="date" name="start_date" class="form-control"
+                value="{{ trek.start_date.strftime('%Y-%m-%d') }}">
+                <label>End_date</label>
+                <input type="date" name="end_date" class="form-control"
+                value="{{ trek.end_date.strftime('%Y-%m-%d')}}">
+                <label>Staff_id</label>
+                <input type="text" class="form-control" name="staff_id" value="{{ trek.staff_id }}" required>
+                <label>Slots</label>
+                <input type="number" class="form-control" name="slots" value="{{ trek.slots }}" required>
+                <label>Status</label>
+                <input type="text" class="form-control" name="status" value="{{ trek.status }}" required>
+                
+            </div>
+        </div>
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-success me-2">Update Trek</button>
+            <a href="{{ url_for('admin_treks') }}" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+    </div>
+</div>
+{% endblock %}

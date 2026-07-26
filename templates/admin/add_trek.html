@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block title %}Add New Trek{% endblock %}
+import datatime
+
+{% block content %}
+<div class="container mt-2">
+    <div class="border rounded p-4 bg-white">
+        <h2 class="mb-4">Add New Trek</h2>
+        <form method="POST" action="{{ url_for('add_trek')}}">
+            <div class="row">
+                <div class="col mb-3">
+                    <label class="form-label">Trek Name :</label>
+                    <input type="text" name="name" class="form-control" placeholder="Name of the Trek" required>
+                
+                    <label class="form-label">Location:</label>
+                    <input type="text" name="location" class="form-control" required placeholder="Location">
+                
+                    <label class="form-label">Duration:</label>
+                    <input type="text" name="duration" class="form-control" required placeholder="Duration of trek">
+                
+                    <label class="form-label">Price:</label>
+                    <input type="number" name="price" class="form-control" placeholder="Price of Trek" required>
+                
+                    <label class="form-label">Difficulty</label>
+                    <select  name="difficulty_level" class="form-select">
+                        <option value="Easy">Easy</option>
+                        <option value="Hard">Hard</option>
+                        <option value="Moderate">Moderate</option>
+                    </select>
+                </div>
+            <div class="col mb-3">
+                <label class="form-label">Start Date:</label>
+                <input type="text" name="start_date" class="form-control" placeholder="YYYY-MM-DD" required>
+                <label class="form-label">End Date:</label>
+                <input type="text" name="end_date" class="form-control" placeholder="YYYY-MM-DD" required>
+                <label class="form-label">Staff_Id:</label>
+                <input type="text" name="staff_id" class="form-control" placeholder="Staff_id" required>
+                <label class="form-label">Slots:</label>
+                <input type="number" name="slots" class="form-control" placeholder="Slots_available" required>
+                <label class="form-label">Status:</label>
+                <input type="text" name="status" class="form-control" placeholder="Status" required>
+            </div>
+            <button type="submit" class="btn btn-success">Submit</button>
+            <a href="{{ url_for('admin_treks') }}" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>
+{% endblock%}
