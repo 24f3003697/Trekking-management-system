@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+{% block title %}Manage Trek - {{ trek.name }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>Manage Trek: {{ trek.name }}</h2>
+        <a href="{{ url_for('staff_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h5>Update Trek Details</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="slots" class="form-label">Total Slots</label>
+                            <input type="number" class="form-control" id="slots" name="slots" value="{{ trek.slots }}" required min="1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Trek Status</label>
+                            <select class="form-select" id="status" name="status" required>
+                                <option value="Open" {% if trek.status == 'Open' %}selected{% endif %}>Open</option>
+                                <option value="Closed" {% if trek.status == 'Closed' %}selected{% endif %}>Closed</option>
+                                <option value="Started" {% if trek.status == 'Started' %}selected{% endif %}>Started</option>
+                                <option value="Ongoing" {% if trek.status == 'Ongoing' %}selected{% endif %}>Ongoing</option>
+                                <option value="Completed" {% if trek.status == 'Completed' %}selected{% endif %}>Completed</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>Location:</strong> {{ trek.location }}</p>
+                    <p><strong>Difficulty:</strong> {{ trek.difficulty_level }}</p>
+                    <p><strong>Booked Slots:</strong> {{ trek.booked_slots() }}</p>
+                    <p><strong>Remaining Slots:</strong> {{ trek.remaining_slots() }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-7">
+            <h4>Registered Trekkers (Participants)</h4>
+            {% if bookings %}
+            <table class="table table-bordered table-striped mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.id }}</td>
+                        <td>{{ booking.user.name }}</td>
+                        <td>{{ booking.user.email }}</td>
+                        <td>{{ booking.user.phone_number }}</td>
+                        <td>
+                            <span class="badge {% if booking.status == 'Booked' %}bg-success{% else %}bg-secondary{% endif %}">
+                                {{ booking.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="alert alert-info mt-3">No one has registered for this trek yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

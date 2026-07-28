@@ -3,8 +3,16 @@
 
 {% block content %}
 <div class="container mt-4">
-    <h2 class="mt-4">Staff Request</h2>
-    <a href="{{ url_for('new_staff')}}" class="btn btn-primary" >+ Add new staff </a>
+    <h2 class="mt-4">Manage Staff</h2>
+    
+    <form method="GET" class="mb-3 mt-3">
+        <div class="input-group" style="max-width: 400px; margin-left: auto;">
+            <input type="text" class="form-control" name="search" placeholder="Search by ID or name" value="{{ search }}">
+            <button class="btn btn-primary ms-2" type="submit">Search</button>           
+        </div>
+    </form>
+    
+    <a href="{{ url_for('new_staff')}}" class="btn btn-primary mb-3" >+ Add new staff </a>
     
     
     <Table class="table table-bordered table-striped">
@@ -14,6 +22,7 @@
                 <th>Name</th>
                 <th>Contact</th>
                 <th>Email</th>
+                <th>Assigned Trek</th>
                 <th>Status</th>
                 <th>Actions</th>
         </thead>
@@ -25,9 +34,19 @@
                 <td>{{ user.name }}</td>
                 <td>{{ user.phone_number }}</td>
                 <td>{{ user.email }}</td>
-                <!-- <td>{{ staff.status }}</td> -->
                 <td>
-                {% if staff.approval_status == "Approved" %}
+                    {% if user.assigned_treks %}
+                        {% for t in user.assigned_treks %}
+                            {{ t.name }}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+                <td>
+                {% if user.is_blacklist %}
+                <span class="badge bg-dark">Blacklisted</span>
+                {% elif staff.approval_status == "Approved" %}
 
                 <span class="badge bg-success">
                     Approved
@@ -54,18 +73,20 @@
             <a
             href="{{ url_for('approve_staff', user_id=user.id) }}"
             class="btn btn-success btn-sm">
-
             Approve
-
             </a>
 
             <a
             href="{{ url_for('reject_staff', user_id=user.id) }}"
             class="btn btn-danger btn-sm">
-
             Reject
-
             </a>
+            
+            {% if user.is_blacklist %}
+                <a href="{{ url_for('unblacklist', id=user.id) }}" class="btn btn-success btn-sm mt-1">Unblacklist</a>
+            {% else %}
+                <a href="{{ url_for('blacklist', id=user.id) }}" class="btn btn-dark btn-sm mt-1">Blacklist</a>
+            {% endif %}
 
             </td>  
             </tr>

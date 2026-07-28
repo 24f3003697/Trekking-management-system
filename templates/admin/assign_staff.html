@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}Assign Staff{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Assign Staff to Trek: {{ trek.name }}</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="staff_id" class="form-label">Select Staff</label>
+            <select name="staff_id" id="staff_id" class="form-select" required>
+                <option value="">Select a staff member</option>
+                {% for staff in staff_list %}
+                <option value="{{ staff.id }}" {% if trek.assigned_staff_id == staff.id %}selected{% endif %}>{{ staff.name }} ({{ staff.email }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Assign Staff</button>
+        <a href="{{ url_for('admin_treks') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

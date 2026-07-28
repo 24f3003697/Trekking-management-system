@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block title %}Staff dashboard{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between ">
+        <h2>Welcome, {{ user.name }}</h2>
+        <a href="{{ url_for('staff_profile') }}" class="btn btn-outline-secondary">My Profile</a>
+    </div>
+    <hr class="my-4">
+    
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5>Total Assigned Treks</h5>
+                    <h2>{{ treks|length }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5>Total Registered Trekkers</h5>
+                    <h2>{{ total_trekkers }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4>My Assigned Treks</h4>
+    <table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Total Slots</th>
+            <th>Booked</th>
+            <th>Remaining</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for trek in treks %}
+        <tr>
+            <td>{{ trek.trek_id }}</td>
+            <td>{{ trek.name }}</td>
+            <td>{{ trek.location }}</td>
+            <td>{{trek.slots }}</td>
+            <td>{{ trek.booked_slots() }}</td>
+            <td>{{ trek.remaining_slots() }}</td>
+            <td>{{ trek.status}}</td>
+            <td>
+                <a href="{{ url_for('manage_trek', trek_id=trek.trek_id) }}"
+                class="btn btn-primary btn-sm">
+                Manage
+            </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -49,6 +49,7 @@ class Staff(db.Model):
     phone = db.Column(db.String(10), unique = True)
     year_of_experience=db.Column(db.Text)
     approval_status = db.Column(db.String(20), default='Pending')
+    
 
 class Trek(db.Model):
     __tablename__ = "trek"
