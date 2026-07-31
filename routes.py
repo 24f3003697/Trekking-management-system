@@ -4,13 +4,61 @@ from functools import wraps
 from datetime import datetime
 from app import app
 
+# @app.after_request
+# def add_header(response):
+#     response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+#     response.headers['Pragma'] = 'no-cache'
+#     response.headers['Expires'] = '0'
+#     return response
+
+def login_required(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if 'user_id' not in session:
+            flash('Please login first.', 'warning')
+            return redirect('/login')
+        return f(*args, **kwargs)
+    return decorated
+
+def admin_required(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if session.get('role') != 'admin':
+            flash('Please login first.', 'danger')
+            return redirect('/login')
+        return f(*args, **kwargs)
+    return decorated
+
+
+def staff_required(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if 'user_id' not in session:
+            flash('Please login first.', 'warning')
+            return redirect('/login')
+        user = User.query.get(session['user_id'])
+
+        if not user or user.role != 'staff':
+            flash('Access denied.', 'danger')
+            return redirect(url_for('index'))
+        return f(*args, **kwargs)
+    return decorated
+
+
 @app.route('/')
+@login_required
 def index():
     return render_template('index.html')
 
 @app.route('/login')
 def login():
     return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    flash('You have been logged out.', 'info')
+    return redirect('/login')
 
 @app.route('/login', methods=['POST'])
 def login_post():
@@ -65,38 +113,6 @@ def register_post():
     flash('user successfully registered', 'success')
     return redirect(url_for('login'))
 
-def login_required(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        if 'user_id' not in session:
-            flash('Please login first.', 'warning')
-            return redirect('/login')
-        return f(*args, **kwargs)
-    return decorated
-
-def admin_required(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        if session.get('role') != 'admin':
-            flash('Please login first.', 'danger')
-            return redirect('/login')
-        return f(*args, **kwargs)
-    return decorated
-
-
-def staff_required(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        if 'user_id' not in session:
-            flash('Please login first.', 'warning')
-            return redirect('/login')
-        user = User.query.get(session['user_id'])
-
-        if not user or user.role != 'staff':
-            flash('Access denied.', 'danger')
-            return redirect(url_for('index'))
-        return f(*args, **kwargs)
-    return decorated
 
 
 @app.route('/admin/dashboard')
@@ -141,12 +157,11 @@ def add_trek():
         difficulty_level= request.form.get('difficulty_level')
         start_date = request.form.get('start_date')
         end_date = request.form.get('end_date')
-        staff_id =request.form.get('staff_id')
         slots = request.form.get('slots')
         status=request.form.get('status')
 
         if name == "" or location=="" or duration=="" or price == "":
-            falsh("Please fill all the required fields", 'warning')
+            flash("Please fill all the required fields", 'warning')
             return redirect(url_for('admin_treks'))
         trek = Trek(
             name=name,
@@ -156,7 +171,6 @@ def add_trek():
             difficulty_level= difficulty_level,
             start_date=datetime.strptime(start_date, "%Y-%m-%d") if start_date else None,
             end_date=datetime.strptime(end_date, "%Y-%m-%d") if end_date else None,
-            staff_id = int(staff_id) if staff_id else None,
             slots = slots,
             status=status
         )
@@ -182,7 +196,6 @@ def edit_trek(trek_id):
         trek.difficulty_level = request.form.get('difficulty_level')
         trek.start_date = datetime.strptime(request.form.get('start_date'), "%Y-%m-%d") if request.form.get('start_date') else None
         trek.end_date = datetime.strptime(request.form.get('end_date'), "%Y-%m-%d") if request.form.get('end_date') else None
-        trek.staff_id = int(request.form.get('staff_id')) if request.form.get('staff_id') else None
         trek.slots = request.form.get('slots')
         
         db.session.commit()
@@ -211,17 +224,8 @@ def delete_trek(trek_id):
 @login_required
 @admin_required
 def admin_staff():
-    search = request.args.get('search', "")
-    query = db.session.query(User, Staff).join(Staff, User.id == Staff.user_id)
-    
-    if search:
-        if search.isdigit():
-            query = query.filter(User.id == int(search))
-        else:
-            query = query.filter(User.name.ilike(f"%{search}%"))
-            
-    staff_list = query.all()
-    return render_template('admin/manage_staff.html', staff_list=staff_list, search=search)
+    staff_list = User.query.filter_by(role='staff').order_by(User.id).all()
+    return render_template('admin/manage_staff.html', staff_list=staff_list)
 
 @app.route('/admin/staff/approve/<int:user_id>')
 @login_required
@@ -258,11 +262,7 @@ def reject_staff(user_id):
 @admin_required
 def assign_staff(trek_id):
     trek = Trek.query.get_or_404(trek_id)
-    approved_staff =db.session.query(User).join(Staff).filter(
-        User.role== 'staff',
-        Staff.approval_status == 'Approved'
-    ).all()
-
+    approved_staff=Staff.query.filter_by(approval_status="Approved").all()
 
     if request.method== 'POST':
         staff_id = request.form.get('staff_id')
@@ -280,18 +280,22 @@ def assign_staff(trek_id):
 @admin_required
 def admin_search():
     q = request.args.get("q", "").strip()
+    
+    treks = []
+    staff_list = []
+    users = []
 
-    if q.isdigit():
-        treks = Trek.query.filter(
-            (Trek.name.contains(q)) |
-            (Trek.trek_id == int(q))
-        ).all()
-    else:
-        treks = Trek.query.filter(
-            Trek.name.contains(q)
-        ).all()
+    if q:
+        if q.isdigit():
+            treks = Trek.query.filter((Trek.name.contains(q)) | (Trek.trek_id == int(q))).all()
+            staff_list = User.query.filter(User.role == 'staff', (User.id == int(q)) | (User.name.ilike(f"%{q}%"))).order_by(User.id).all()
+            users = User.query.filter(User.role == 'user', (User.id == int(q)) | (User.name.ilike(f"%{q}%"))).order_by(User.id).all()
+        else:
+            treks = Trek.query.filter(Trek.name.contains(q)).all()
+            staff_list = User.query.filter(User.role == 'staff', User.name.ilike(f"%{q}%")).order_by(User.id).all()
+            users = User.query.filter(User.role == 'user', User.name.ilike(f"%{q}%")).order_by(User.id).all()
 
-    return render_template("admin/manage_treks.html", treks=treks, q=q)
+    return render_template("admin/search_results.html", treks=treks, staff_list=staff_list, users=users, q=q)
 
 @app.route('/admin/staff/add',methods=['GET','POST'])
 @login_required
@@ -324,11 +328,8 @@ def add_staff():
         db.session.add(user)
         db.session.commit()
 
-        # Create staff profile
         staff= Staff(
             user_id = user.id,
-            email=email,
-            phone=phone,
             year_of_experience = experience,
             approval_status="Approved"
         )
@@ -351,29 +352,8 @@ def new_staff():
 @login_required
 @admin_required
 def admin_user():
-    search=request.args.get('search',"")
-    users=User.query.filter(User.role=='user')
-
-    if search:
-
-        if search.isdigit():
-
-            users = users.filter(User.id == int(search))
-
-        else:
-
-            users = users.filter(
-                User.name.ilike(f"%{search}%")
-            )
-
-
-    users = users.order_by(User.id).all()
-
-    return render_template(
-        "admin/manage_user.html",
-        users=users,
-        search=search
-    )
+    users = User.query.filter(User.role=='user').order_by(User.id).all()
+    return render_template("admin/manage_user.html", users=users)
 
 @app.route("/admin/manage_user/<int:id>/blacklist")
 @admin_required
@@ -460,8 +440,6 @@ def staff_profile():
         
         if phone:
             user.phone_number =phone
-            if staff:
-                staff.phone= phone
         if experience and staff:
             staff.year_of_experience = experience
             

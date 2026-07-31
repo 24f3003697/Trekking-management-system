@@ -5,12 +5,7 @@
 <div class="container mt-4">
     <h2 class="mt-4">Manage Staff</h2>
     
-    <form method="GET" class="mb-3 mt-3">
-        <div class="input-group" style="max-width: 400px; margin-left: auto;">
-            <input type="text" class="form-control" name="search" placeholder="Search by ID or name" value="{{ search }}">
-            <button class="btn btn-primary ms-2" type="submit">Search</button>           
-        </div>
-    </form>
+
     
     <a href="{{ url_for('new_staff')}}" class="btn btn-primary mb-3" >+ Add new staff </a>
     
@@ -27,8 +22,8 @@
                 <th>Actions</th>
         </thead>
         <tbody>
-            {% for user,staff in staff_list %}
-            
+            {% for user in staff_list %}
+            {% set staff = user.staff_profile %}
             <tr>
                 <td>{{ user.id }}</td>
                 <td>{{ user.name }}</td>

@@ -16,7 +16,11 @@
   
 </head>
 <body>
-{% include 'nav-auth.html' %}
+{% if session.get('user_id') %}
+    {% include 'navbar.html' %}
+{% else %}
+    {% include 'nav-auth.html' %}
+{% endif %}
 <!-- #show the flash error -->
 {% with messages = get_flashed_messages(with_categories=true) %}
     {% if  messages %}
