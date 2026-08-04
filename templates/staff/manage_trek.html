@@ -55,6 +55,7 @@
                         <th>Email</th>
                         <th>Phone</th>
                         <th>Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -68,6 +69,11 @@
                             <span class="badge {% if booking.status == 'Booked' %}bg-success{% else %}bg-secondary{% endif %}">
                                 {{ booking.status }}
                             </span>
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('remove_booking', booking_id=booking.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure you want to remove this trekker?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                            </form>
                         </td>
                     </tr>
                     {% endfor %}

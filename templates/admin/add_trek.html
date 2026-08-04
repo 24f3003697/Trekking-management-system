@@ -1,8 +1,7 @@
 {% extends "layout.html" %}
 {% block title %}Add New Trek{% endblock %}
-import datatime
-
 {% block content %}
+<div class="mb-3 mt-3"><a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Dashboard</a></div>
 <div class="container mt-2">
     <div class="border rounded p-4 bg-white">
         <h2 class="mb-4">Add New Trek</h2>
@@ -15,8 +14,8 @@ import datatime
                     <label class="form-label">Location:</label>
                     <input type="text" name="location" class="form-control" required placeholder="Location">
                 
-                    <label class="form-label">Duration:</label>
-                    <input type="text" name="duration" class="form-control" required placeholder="Duration of trek">
+                    <label class="form-label">Duration (in days):</label>
+                    <input type="number" name="duration" class="form-control" required placeholder="Duration of trek">
                 
                     <label class="form-label">Price:</label>
                     <input type="number" name="price" class="form-control" placeholder="Price of Trek" required>
@@ -30,14 +29,17 @@ import datatime
                 </div>
             <div class="col mb-3">
                 <label class="form-label">Start Date:</label>
-                <input type="text" name="start_date" class="form-control" placeholder="YYYY-MM-DD" required>
+                <input type="date" name="start_date" class="form-control" placeholder="YYYY-MM-DD" required>
                 <label class="form-label">End Date:</label>
-                <input type="text" name="end_date" class="form-control" placeholder="YYYY-MM-DD" required>
+                <input type="date" name="end_date" class="form-control" placeholder="YYYY-MM-DD" required>
 
                 <label class="form-label">Slots:</label>
                 <input type="number" name="slots" class="form-control" placeholder="Slots_available" required>
                 <label class="form-label">Status:</label>
-                <input type="text" name="status" class="form-control" placeholder="Status" required>
+                <select name="status" class="form-select" required>
+                    <option value="Open">Open</option>
+                    <option value="Closed">Closed</option>
+                </select>
             </div>
             <button type="submit" class="btn btn-success">Submit</button>
             <a href="{{ url_for('admin_treks') }}" class="btn btn-secondary">Back</a>
@@ -45,3 +47,5 @@ import datatime
     </div>
 </div>
 {% endblock%}
+
+

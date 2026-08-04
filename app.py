@@ -1,6 +1,4 @@
 import sys
-
-# Prevent circular import issues when app.py is run directly as __main__
 if __name__ == '__main__':
     sys.modules['app'] = sys.modules[__name__]
 

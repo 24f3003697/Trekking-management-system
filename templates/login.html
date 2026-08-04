@@ -5,6 +5,7 @@ login - Trekking
 {% endblock %}
 
 {% block content %}
+<div class="container">
 <h1>Login</h1>
 <form method="post" class="mt-5">
     <label for="email" class = "form-label">Email:
@@ -16,17 +17,18 @@ login - Trekking
     </label><br>
     <input type="submit" value="Login" class="btn btn-success">
 </form>
+</div>
 {% endblock %}
 
 {% block style %}
 <style>
     form {
-        margin-left: 45cap;
-        align-items: centre;
+        margin-left: 40cap;
+        
     }
     h1 {
-        margin-top: 10pc;
-        margin-left: 20cap;
+        margin-top: 5pc;
+        margin-left: 17cap;
     }
 </style>
 {% endblock %}

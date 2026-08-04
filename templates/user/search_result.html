@@ -1,0 +1,122 @@
+{% extends "layout.html" %}
+{% block title %}Search Results{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Search Results for "{{ q }}"</h2>
+        <a href="/user/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    {% if not treks and not difficultylevel and not location and not duration %}
+        <div class="alert alert-warning">
+            No results found for your search query.
+        </div>
+    {% endif %}
+
+    {% if treks %}
+    <h4 class="mt-4">Treks</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Difficulty</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trek in treks %}
+            <tr>
+                <td>{{ trek.trek_id }}</td>
+                <td>{{ trek.name }}</td>
+                <td>{{ trek.location }}</td>
+                <td>{{ trek.difficulty_level }}</td>
+                <td>{{ trek.status }}</td>
+            </tr> 
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {% if difficultylevel %}
+    <h4 class="mt-4">Difficulty</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Difficulty</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trek in difficultylevel %}
+            <tr>
+                <td>{{ trek.trek_id }}</td>
+                <td>{{ trek.name }}</td>
+                <td>{{ trek.location }}</td>
+                <td>{{ trek.difficulty_level }}</td>
+                <td>{{ trek.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {% if location%}
+    <h4 class="mt-4">Location</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Difficulty</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trek in location %}
+            <tr>
+                <td>{{ trek.trek_id }}</td>
+                <td>{{ trek.name }}</td>
+                <td>{{ trek.location }}</td>
+                <td>{{ trek.difficulty_level }}</td>
+                <td>{{ trek.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {% if duration %}
+    <h4 class="mt-4">Duration</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Duration</th>
+                <th>Difficulty</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trek in duration %}
+            <tr>
+                <td>{{ trek.trek_id }}</td>
+                <td>{{ trek.name }}</td>
+                <td>{{ trek.location }}</td>
+                <td>{{ trek.duration }}</td>
+                <td>{{ trek.difficulty_level }}</td>
+                <td>{{ trek.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+{% endblock %}

@@ -3,6 +3,7 @@
 
 {% block content %}
 <div class="container mt-4">
+    <div class="mb-3"><a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Dashboard</a></div>
     <div class="border rounded p-4 bg-white">
     <h2>Edit Trek</h2>
     <form method="POST">
@@ -18,9 +19,9 @@
                 <input type="number" class="form-control" name="price" value="{{ trek.price }}" required>
                 <label class="form-label">Difficulty</label>
                 <select  name="difficulty_level" class="form-select">
-                    <option value="Easy">Easy</option>
-                    <option value="Hard">Hard</option>
-                    <option value="Moderate">Moderate</option>
+                    <option value="Easy" {% if trek.difficulty_level == 'Easy' %}selected{% endif %}>Easy</option>
+                    <option value="Hard" {% if trek.difficulty_level == 'Hard' %}selected{% endif %}>Hard</option>
+                    <option value="Moderate" {% if trek.difficulty_level == 'Moderate' %}selected{% endif %}>Moderate</option>
                 </select>
             </div>
             <div class="col mb-3">
@@ -34,7 +35,10 @@
                 <label>Slots</label>
                 <input type="number" class="form-control" name="slots" value="{{ trek.slots }}" required>
                 <label>Status</label>
-                <input type="text" class="form-control" name="status" value="{{ trek.status }}" required>
+                <select name="status" class="form-select" required>
+                    <option value="Open" {% if trek.status == 'Open' %}selected{% endif %}>Open</option>
+                    <option value="Closed" {% if trek.status == 'Closed' %}selected{% endif %}>Closed</option>
+                </select>
                 
             </div>
         </div>
@@ -46,3 +50,4 @@
     </div>
 </div>
 {% endblock %}
+

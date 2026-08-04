@@ -2,15 +2,136 @@
 {% block title %}User Dashboard{% endblock %}
 {% block content %}
 <div class="container mt-4">
-    <h2>Available Treks</h2>
-    <form method="GET">
-        <div class="row mb-3">
-            <div class="col-md-4">
-                <input type="text" name="search" class="form-contrl" placeholder="Search Trek" value="{{ search }}">
-            </div>
-            <select name="difficulty"
-
+    <div class="d-flex justify-content-between">
+        <h2 style="color: rgb(85, 21, 128);">Welcome {{ user.name }}</h2>
+        <a href="{{ url_for('user_profile') }}" class="btn btn-outline-secondary" style="color:rgb(27, 4, 49);">My Profile</a>     
+    </div>
+    <hr class="my-4">
+    <div>
+    <form method="GET" action="/user/search">
+        <div class="input-group">
+        <input type="text" name="q" class="form-control" value="{{ q }}"
+        placeholder="Search  by Trek name, Duration, Location, difficulty_level">
+        <button class="btn btn-dark ms-2" type="submit">Search</button>    
         </div>
     </form>
+    <!-- <style>
+        form{
+            margin-left: 52pc;
+        }
+    </style> -->
 </div>
+    <div class="row mb-4">
+        <h5 style="color:rgb(44, 170, 164)";> Available Treks</h1> 
+        <div>
+            <table class="table table-outlined-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Difficulty</th>
+                        <th>Duration</th>
+                        <th>start_date</th>
+                        <th>Slot Available</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trek in avail %}
+                    <tr>
+                        <td>{{ trek.name }}</td>
+                        <td>{{ trek.location}}</td>
+                        <td>{{ trek.difficulty_level }}</td>
+                        <td>{{ trek.duration }}</td>
+                        <td>{{ trek.start_date }}</td>
+                        <td>{{ trek.remaining_slots() }}</td>
+                        <td>
+                            <form action="{{ url_for('Book_trek', id=trek.trek_id) }}" method="POST">
+                                <input type="hidden" name="action" value="book">
+                                <button type="submit" class="btn btn-success">
+                                    Book Now
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+            </div>
+            <h5>Total Bookings</h5>
+            
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Difficulty</th>
+                        <th>Duration</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in bookings %}
+                    <tr>
+                        <td>{{ book.trek.name }}</td>
+                        <td>{{ book.trek.location}}</td>
+                        <td>{{ book.trek.difficulty_level }}</td>
+                        <td>{{ book.trek.duration }}</td>
+                        <td>{{ book.date_of_booking.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <form action="{{ url_for('Book_trek', id=book.trek_id) }}" method="POST">
+                                <input type="hidden" name="action" value="cancel">
+                                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">You have no active bookings.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <h5 class="mt-5" style="color:rgb(44, 170, 164)";>Trekking History</h5>
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Date Booked</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history %}
+                    <tr>
+                        <td>{{ item.trek.name }}</td>
+                        <td>{{ item.trek.location}}</td>
+                        <td>{{ item.date_of_booking.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            {% if item.status == 'Cancelled' %}
+                                <span class="badge bg-danger">{{ item.status }}</span>
+                            {% elif item.trek.status == 'Completed' %}
+                                <span class="badge bg-info">Completed</span>
+                            {% elif item.status == 'Booked' %}
+                                <span class="badge bg-success">{{ item.status }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ item.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">No history found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div> 
+    </div>
+</div>       
 {% endblock %}

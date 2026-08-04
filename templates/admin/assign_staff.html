@@ -9,7 +9,7 @@
             <select name="staff_id" id="staff_id" class="form-select" required>
                 <option value="">Select a staff member</option>
                 {% for staff in staff_list %}
-                <option value="{{ staff.id }}" {% if trek.assigned_staff_id == staff.id %}selected{% endif %}>{{ staff.name }} ({{ staff.email }})</option>
+                <option value="{{ staff.user.id }}" {% if trek.assigned_staff_id == staff.user.id %}selected{% endif %}>{{ staff.user.name }} ({{ staff.user.email }})</option>
                 {% endfor %}
             </select>
         </div>

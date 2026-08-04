@@ -1,8 +1,8 @@
 {% extends "layout.html" %}
 {% block title %}Add New Staff{% endblock %}
-import datatime
 
 {% block content %}
+<div class="mb-3 mt-3"><a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Dashboard</a></div>
 <div class="container mt-2">
     <div class="border rounded p-4 bg-white">
         <h2 class="mb-4">New Staff</h2>
@@ -38,3 +38,5 @@ import datatime
     </div>
 </div>
 {% endblock%}
+
+
