@@ -75,7 +75,12 @@ def login():
         session['role'] = mail.role
         flash('login successful', "success")
 
-        return redirect(url_for('index'))
+        if mail.role == 'admin':
+            return redirect(url_for('dashboard'))
+        elif mail.role == 'staff':
+            return redirect(url_for('staff_dashboard'))
+        else:
+            return redirect(url_for('user_dashboard'))
         
     return render_template('login.html')
 
@@ -99,6 +104,10 @@ def register():
 
         if name == "" or email == "" or password == "" or role == "":
             flash('please fill all the details',"info")
+            return redirect(url_for('register'))
+
+        if role not in ['user', 'staff']:
+            flash('Invalid role selected.', 'danger')
             return redirect(url_for('register'))
 
         if User.query.filter_by(email=email).first():
@@ -131,7 +140,7 @@ def dashboard():
 
         'total_bookings' : Booking.query.count()
     }
-    recent_bookings = Booking.query.order_by(Booking.id).all()
+    recent_bookings = Booking.query.order_by(Booking.date_of_booking.desc()).limit(5).all()
 
     return render_template('/admin/dashboard.html', stats=stats, recent_bookings=recent_bookings)
 
@@ -378,6 +387,12 @@ def unblacklist(id):
         return redirect(url_for('admin_staff'))
     return redirect(url_for("admin_user"))
 
+@app.route('/admin/bookings')
+@login_required
+@admin_required
+def admin_bookings():
+    bookings = Booking.query.order_by(Booking.date_of_booking.desc()).all()
+    return render_template('admin/manage_bookings.html', bookings=bookings)
 
 #                              Staff Dashboard
 
@@ -477,14 +492,27 @@ def staff_profile():
 @login_required
 def user_dashboard():
     user=User.query.get(session["user_id"])
-    avail=Trek.query.filter(Trek.status.ilike("open")).all()
+    # Get trek IDs the user has already booked
+    booked_trek_ids = [b.trek_id for b in Booking.query.filter_by(user_id=session["user_id"], status="Booked").all()]
+    
+    if booked_trek_ids:
+        avail = Trek.query.filter(Trek.status.ilike("open"), ~Trek.trek_id.in_(booked_trek_ids)).all()
+    else:
+        avail = Trek.query.filter(Trek.status.ilike("open")).all()
+        
     bookings = Booking.query.join(Trek).filter(
         Booking.user_id == session["user_id"],
         Booking.status == "Booked",
         Trek.status.notilike("completed")
     ).all()
+    return render_template("user/dashboard.html",user=user,bookings=bookings,avail=avail)
+
+@app.route("/user/history")
+@login_required
+def user_history():
+    user = User.query.get(session["user_id"])
     history = Booking.query.filter_by(user_id=session["user_id"]).order_by(Booking.date_of_booking.desc()).all()
-    return render_template("user/dashboard.html",user=user,bookings=bookings,avail=avail,history=history)
+    return render_template("user/history.html", user=user, history=history)
  
 @app.route('/user/dashboard/<int:id>', methods=['GET','POST'])
 @login_required

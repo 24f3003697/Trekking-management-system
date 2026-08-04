@@ -2,7 +2,6 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
-import app
 
 db = SQLAlchemy()
 
@@ -61,7 +60,7 @@ class Trek(db.Model):
 
     
     def booked_slots(self):
-        return Booking.query.filter_by(trek_id=self.trek_id, status='Booked').count()
+        return Booking.query.filter(Booking.trek_id==self.trek_id, Booking.status.in_(['Booked', 'Completed'])).count()
 
     def remaining_slots(self):
         return self.slots - self.booked_slots()
@@ -76,6 +75,7 @@ class Booking(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"),nullable=False)
     date_of_booking = db.Column(db.DateTime, nullable=False)
     status = db.Column(db.String(25), default="Booked")
+    completion_details = db.Column(db.Text, nullable=True)
     trek = db.relationship("Trek", backref="booking")
 
 

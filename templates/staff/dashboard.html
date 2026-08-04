@@ -47,8 +47,8 @@
             <td>{{ trek.name }}</td>
             <td>{{ trek.location }}</td>
             <td>{{trek.slots }}</td>
-            <td>{{ trek.booked_slots }}</td>
-            <td>{{ trek.remaining_slots }}</td>
+            <td>{{ trek.booked_slots() }}</td>
+            <td>{{ trek.remaining_slots() }}</td>
             <td>{{ trek.status}}</td>
             <td>
                 <a href="{{ url_for('manage_trek', trek_id=trek.trek_id) }}"

@@ -19,6 +19,14 @@ with app.app_context():
     db.create_all()
     seed_database()
 
+@app.route('/reset_db')
+def reset_db():
+    with app.app_context():
+        db.drop_all()
+        db.create_all()
+        seed_database()
+    return "Database has been reset and fully seeded with the new Indian dataset! You can now go back to <a href='/user/login'>Login</a>"
+
 import routes
 
 if __name__ == '__main__':
