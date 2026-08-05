@@ -5,6 +5,7 @@
     <div class="d-flex justify-content-between">
         <h2 style="color: rgb(85, 21, 128);">Welcome {{ user.name }}</h2>
         <div>
+            <a href="{{ url_for('user_active_bookings') }}" class="btn btn-outline-primary me-2">Active Bookings</a>
             <a href="{{ url_for('user_history') }}" class="btn btn-outline-info me-2">Trekking History</a>
             <a href="{{ url_for('user_profile') }}" class="btn btn-outline-secondary" style="color:rgb(27, 4, 49);">My Profile</a>     
         </div>
@@ -63,41 +64,9 @@
 
             </table>
             </div>
-            <h5>Total Bookings</h5>
             
-            <table class="table table-bordered">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Name</th>
-                        <th>Location</th>
-                        <th>Difficulty</th>
-                        <th>Duration</th>
-                        <th>Date</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for book in bookings %}
-                    <tr>
-                        <td>{{ book.trek.name }}</td>
-                        <td>{{ book.trek.location}}</td>
-                        <td>{{ book.trek.difficulty_level }}</td>
-                        <td>{{ book.trek.duration }}</td>
-                        <td>{{ book.date_of_booking.strftime('%Y-%m-%d %H:%M') }}</td>
-                        <td>
-                            <form action="{{ url_for('Book_trek', id=book.trek_id) }}" method="POST">
-                                <input type="hidden" name="action" value="cancel">
-                                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% else %}
-                    <tr>
-                        <td colspan="6" class="text-center">You have no active bookings.</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        </div> 
+    </div>
             
         </div> 
     </div>

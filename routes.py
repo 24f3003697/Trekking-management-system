@@ -222,13 +222,13 @@ def edit_trek(trek_id):
 def delete_trek(trek_id):
     trek= Trek.query.get_or_404(trek_id)
     if trek.booking:
-        flash("Cannot delete this trek because bookings exist.",'info')
-        return redirect(url_for("admin_treks"))
-    else:
-        db.session.delete(trek)
-        db.session.commit()
-        flash('Trek delete successfully', 'info')
-        return redirect(url_for('admin_treks'))
+        for booking in trek.booking:
+            db.session.delete(booking)
+            
+    db.session.delete(trek)
+    db.session.commit()
+    flash('Trek deleted successfully', 'info')
+    return redirect(url_for('admin_treks'))
 
 # Admin_staff Management
 
@@ -433,6 +433,10 @@ def manage_trek(trek_id):
             trek.slots = int(slots)
         if status:
             trek.status = status
+            if status == "Completed":
+                bookings = Booking.query.filter_by(trek_id=trek_id, status="Booked").all()
+                for b in bookings:
+                    b.status = "Completed"
             
         db.session.commit()
         flash("Trek updated successfully", "success")
@@ -459,6 +463,24 @@ def remove_booking(booking_id):
     db.session.delete(booking)
     db.session.commit()
     flash("Trekker booking removed successfully.", "success")
+    return redirect(url_for('manage_trek', trek_id=trek_id))
+
+@app.route('/staff/booking/<int:booking_id>/complete', methods=['POST'])
+@login_required
+@staff_required
+def complete_booking(booking_id):
+    booking = Booking.query.get_or_404(booking_id)
+    trek_id = booking.trek_id
+    
+    # Ensure only assigned staff can manage their treks
+    trek = Trek.query.get(trek_id)
+    if trek.assigned_staff_id != session.get("user_id"):
+        flash("You are not authorized to manage this trek.", "danger")
+        return redirect(url_for("staff_dashboard"))
+        
+    booking.status = "Completed"
+    db.session.commit()
+    flash("Trekker marked as Completed.", "success")
     return redirect(url_for('manage_trek', trek_id=trek_id))
 
 @app.route("/staff/profile", methods=["GET","POST"])
@@ -496,9 +518,9 @@ def user_dashboard():
     booked_trek_ids = [b.trek_id for b in Booking.query.filter_by(user_id=session["user_id"], status="Booked").all()]
     
     if booked_trek_ids:
-        avail = Trek.query.filter(Trek.status.ilike("open"), ~Trek.trek_id.in_(booked_trek_ids)).all()
+        avail = Trek.query.filter(Trek.status.ilike("open"), Trek.start_date >= datetime.now(), ~Trek.trek_id.in_(booked_trek_ids)).all()
     else:
-        avail = Trek.query.filter(Trek.status.ilike("open")).all()
+        avail = Trek.query.filter(Trek.status.ilike("open"), Trek.start_date >= datetime.now()).all()
         
     bookings = Booking.query.join(Trek).filter(
         Booking.user_id == session["user_id"],
@@ -506,6 +528,17 @@ def user_dashboard():
         Trek.status.notilike("completed")
     ).all()
     return render_template("user/dashboard.html",user=user,bookings=bookings,avail=avail)
+
+@app.route("/user/active_bookings")
+@login_required
+def user_active_bookings():
+    user = User.query.get(session["user_id"])
+    bookings = Booking.query.join(Trek).filter(
+        Booking.user_id == session["user_id"],
+        Booking.status == "Booked",
+        Trek.status.notilike("completed")
+    ).all()
+    return render_template("user/active_bookings.html", user=user, bookings=bookings)
 
 @app.route("/user/history")
 @login_required
@@ -587,11 +620,11 @@ def user_search():
 
     if q:
         if q.isdigit():
-            duration = Trek.query.filter(Trek.duration==int(q)).all()
+            duration = Trek.query.filter(Trek.duration==int(q), Trek.status.ilike("open"), Trek.start_date >= datetime.now()).all()
         else:
-            treks = Trek.query.filter(Trek.name.ilike(f"%{q}%")).all()
-            location = Trek.query.filter(Trek.location.ilike(f"%{q}%")).all()
-            difficultylevel = Trek.query.filter(Trek.difficulty_level.ilike(f"%{q}%")).all()
+            treks = Trek.query.filter(Trek.name.ilike(f"%{q}%"), Trek.status.ilike("open"), Trek.start_date >= datetime.now()).all()
+            location = Trek.query.filter(Trek.location.ilike(f"%{q}%"), Trek.status.ilike("open"), Trek.start_date >= datetime.now()).all()
+            difficultylevel = Trek.query.filter(Trek.difficulty_level.ilike(f"%{q}%"), Trek.status.ilike("open"), Trek.start_date >= datetime.now()).all()
             
 
     return render_template("user/search_result.html", treks=treks,difficultylevel=difficultylevel,location=location, duration=duration, q=q)

@@ -26,7 +26,7 @@
                 <td>{{ booking.trek.name }}</td>
                 <td>{{ booking.date_of_booking.strftime('%Y-%m-%d %H:%M:%S') }}</td>
                 <td>
-                    <span class="badge {% if booking.status == 'Booked' %}bg-success{% elif booking.status == 'Cancelled' %}bg-danger{% else %}bg-secondary{% endif %}">
+                    <span class="badge {% if booking.status == 'Booked' %}bg-success{% elif booking.status == 'Cancelled' %}bg-danger{% elif booking.status == 'Completed' %}bg-info{% else %}bg-secondary{% endif %}">
                         {{ booking.status }}
                     </span>
                 </td>
