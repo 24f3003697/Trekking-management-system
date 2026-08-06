@@ -60,10 +60,6 @@ def login():
             flash('Incorrect password',"danger")
             return redirect(url_for('login'))
             
-        if mail.is_blacklist:
-            flash('Your account has been blacklisted.', 'danger')
-            return redirect(url_for('login'))
-            
         if mail.role == 'staff':
             profile = Staff.query.filter_by(user_id=mail.id).first()
             if not profile or profile.approval_status != 'Approved':
@@ -239,7 +235,7 @@ def admin_staff():
     staff_list = User.query.filter_by(role='staff').order_by(User.id).all()
     return render_template('admin/manage_staff.html', staff_list=staff_list)
 
-@app.route('/admin/staff/approve/<int:user_id>')
+@app.route('/admin/staff/approve/<int:user_id>',methods=['POST'])
 @login_required
 @admin_required
 def approve_staff(user_id):
@@ -255,7 +251,7 @@ def approve_staff(user_id):
     flash('Staff approved!', 'success')
     return redirect(url_for('admin_staff'))
 
-@app.route('/admin/staff/reject/<int:user_id>')
+@app.route('/admin/staff/reject/<int:user_id>',methods=['POST'])
 @login_required
 @admin_required
 def reject_staff(user_id):
@@ -365,7 +361,7 @@ def admin_user():
     users = User.query.filter(User.role=='user').order_by(User.id).all()
     return render_template("admin/manage_user.html", users=users)
 
-@app.route("/admin/manage_user/<int:id>/blacklist")
+@app.route("/admin/manage_user/<int:id>/blacklist",methods=['POST'])
 @admin_required
 def blacklist(id):
     user=User.query.get_or_404(id)
@@ -376,7 +372,7 @@ def blacklist(id):
         return redirect(url_for('admin_staff'))
     return redirect(url_for('admin_user'))
 
-@app.route("/admin/manage_user/<int:id>/unblacklist")
+@app.route("/admin/manage_user/<int:id>/unblacklist",methods=['POST'])
 @admin_required
 def unblacklist(id):
     user=User.query.get_or_404(id)
@@ -508,13 +504,13 @@ def staff_profile():
         
     return render_template("staff/profile.html", user=user, staff=staff)
 
-#User Dashboard
+#                           User Dashboard
 
 @app.route("/user/dashboard", methods=['GET', 'POST'])
 @login_required
 def user_dashboard():
     user=User.query.get(session["user_id"])
-    # Get trek IDs the user has already booked
+    # trek IDs user already booked
     booked_trek_ids = [b.trek_id for b in Booking.query.filter_by(user_id=session["user_id"], status="Booked").all()]
     
     if booked_trek_ids:

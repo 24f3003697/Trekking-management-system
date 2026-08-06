@@ -2,7 +2,7 @@
 {% block title %}Profile{% endblock %}
 
 {% block content %}
-<div class="mb-3 mt-3"><a href="{{ url_for('user_dashboard')}}" class="btn btn-outline-secondary btn-sm">&larr; Back to Dashboard</a></div>
+<div class="mb-3 mt-3"><a href="{{ url_for('user_dashboard')}}" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a></div>
     <div class="container mt-4">
         <div class="row justify-content-center">
             <div class="col-md-6">
@@ -30,10 +30,7 @@
                                 <option value="M">Male</option>
                                 <option value="F">Female</option>
                             </select>
-                
-                        <div class="d-grid">
                             <button type="submit" class="btn btn-primary">Update Profile</button>
-                        </div>
                     </form>
                 </div>
             </div>

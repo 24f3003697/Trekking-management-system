@@ -3,13 +3,13 @@
 
 {% block content %}
 <div class="container mt-4">
-    <div class="mb-3"><a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Dashboard</a></div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
     <h2 class="mt-4">Manage Staff</h2>
     
-    <a href="{{ url_for('add_staff')}}" class="btn btn-primary mb-3" >+ Add new staff </a>
+    <a href="{{ url_for('add_staff')}}" class="btn btn-primary mb-3" >Add new staff </a>
     
     
-    <Table class="table table-bordered table-striped">
+    <Table class="table table-bordered">
         <thead class="table-dark">
             <tr>
                 <th>ID</th>
@@ -66,22 +66,26 @@
 
         <td>
 
-            <a
-            href="{{ url_for('approve_staff', user_id=user.id) }}"
-            class="btn btn-success btn-sm">
-            Approve
-            </a>
+            <form action="{{ url_for('approve_staff', user_id=user.id) }}" method="POST">
+            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+            </form>
 
-            <a
-            href="{{ url_for('reject_staff', user_id=user.id) }}"
-            class="btn btn-danger btn-sm">
-            Reject
-            </a>
+            <form action="{{ url_for('reject_staff', user_id=user.id) }}" method="POST">
+            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+            </form>
             
             {% if user.is_blacklist %}
-                <a href="{{ url_for('unblacklist', id=user.id) }}" class="btn btn-success btn-sm mt-1">Unblacklist</a>
+            <form action="{{ url_for('unblacklist', id=user.id) }}" method="POST">
+                <button type="submit" class="btn btn-success btn-sm mt-1">
+                    Unblacklist
+                </button>
+            </form>
             {% else %}
-                <a href="{{ url_for('blacklist', id=user.id) }}" class="btn btn-dark btn-sm mt-1">Blacklist</a>
+                <form action="{{ url_for('blacklist', id=user.id) }}" method="POST">
+                    <button type="submit" class="btn btn-dark btn-sm mt-1">
+                        Blacklist
+                    </button>
+                </form>
             {% endif %}
 
             </td>  

@@ -1,5 +1,5 @@
 {% extends "layout.html" %}
-{% block title %}Manage Trek - {{ trek.name }}{% endblock %}
+{% block title %}Manage Trek {{ trek.name }}{% endblock %}
 {% block content %}
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center">
@@ -72,13 +72,13 @@
                         </td>
                         <td>
                             {% if booking.status == 'Booked' %}
-                            <form method="POST" action="{{ url_for('complete_booking', booking_id=booking.id) }}" style="display:inline; margin-right: 5px;">
+                            <form method="POST" action="{{ url_for('complete_booking', booking_id=booking.id) }}">
                                 <div class="input-group input-group-sm mb-1">
                                     <button type="submit" class="btn btn-success">Complete</button>
                                 </div>
                             </form>
                             {% endif %}
-                            <form method="POST" action="{{ url_for('remove_booking', booking_id=booking.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure you want to remove this trekker?');">
+                            <form method="POST" action="{{ url_for('remove_booking', booking_id=booking.id) }}" >
                                 <button type="submit" class="btn btn-danger btn-sm">Remove</button>
                             </form>
                         </td>

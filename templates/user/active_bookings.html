@@ -25,7 +25,7 @@
                 <td>{{ book.trek.location}}</td>
                 <td>{{ book.trek.difficulty_level }}</td>
                 <td>{{ book.trek.duration }}</td>
-                <td>{{ book.date_of_booking.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ book.date_of_booking.strftime('%Y-%m-%d') }}</td>
                 <td>
                     <form action="{{ url_for('Book_trek', id=book.trek_id) }}" method="POST">
                         <input type="hidden" name="action" value="cancel">

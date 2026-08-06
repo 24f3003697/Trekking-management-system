@@ -1,9 +1,9 @@
 {% extends "layout.html" %}
 {% block title %}Add New Trek{% endblock %}
 {% block content %}
-<div class="mb-3 mt-3"><a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Dashboard</a></div>
+<div class="mb-3 mt-3"><a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm"> Back to Dashboard</a></div>
 <div class="container mt-2">
-    <div class="border rounded p-4 bg-white">
+    <div class="border rounded p-4">
         <h2 class="mb-4">Add New Trek</h2>
         <form method="POST" action="{{ url_for('add_trek')}}">
             <div class="row">
@@ -33,8 +33,8 @@
                 <label class="form-label">End Date:</label>
                 <input type="date" name="end_date" class="form-control" placeholder="YYYY-MM-DD" required>
 
-                <label class="form-label">Slots:</label>
-                <input type="number" name="slots" class="form-control" placeholder="Slots_available" required>
+                <label for="slots" class="form-label">Slots:</label>
+                <input type="number" id="slots" name="slots" class="form-control" placeholder="Slots_available" required>
                 <label class="form-label">Status:</label>
                 <select name="status" class="form-select" required>
                     <option value="Open" selected>Open</option>

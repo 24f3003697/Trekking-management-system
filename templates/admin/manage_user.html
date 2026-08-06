@@ -2,7 +2,7 @@
 {% block title %}Mnage User{% endblock %}
 {% block content %}
 <div class="container mt-4">
-    <div class="mb-3"><a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Dashboard</a></div>
+    <div class="mb-3"><a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm"> Back to Dashboard</a></div>
     <h2 class="mb-2">Manage User</h2>
 
 
@@ -40,17 +40,17 @@
 
                 <td>
                     {% if user.is_blacklist %}
-                        <a href="{{ url_for('unblacklist', id=user.id) }}"
-                       class="btn btn-success btn-sm">
-                        Remove Blacklist
-                    </a>
-
+                    <form action="{{ url_for('unblacklist', id=user.id) }}" method="POST">
+                        <button type="submit" class="btn btn-success btn-sm mt-1">
+                            Unblacklist
+                        </button>
+                    </form>
                     {% else %}
-
-                    <a href="{{ url_for('blacklist', id=user.id) }}"
-                       class="btn btn-danger btn-sm">
-                        Blacklist
-                    </a>
+                        <form action="{{ url_for('blacklist', id=user.id) }}" method="POST">
+                            <button type="submit" class="btn btn-dark btn-sm mt-1">
+                                Blacklist
+                            </button>
+                        </form>
                     {% endif %}
                 </td>
             </tr>

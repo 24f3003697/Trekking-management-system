@@ -21,7 +21,7 @@
             <tr>
                 <td>{{ item.trek.name }}</td>
                 <td>{{ item.trek.location}}</td>
-                <td>{{ item.date_of_booking.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ item.date_of_booking.strftime('%Y-%m-%d') }}</td>
                 <td>
                     {% if item.status == 'Cancelled' %}
                         <span class="badge bg-danger">{{ item.status }}</span>

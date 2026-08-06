@@ -6,8 +6,8 @@
         <h2 style="color: rgb(85, 21, 128);">Welcome {{ user.name }}</h2>
         <div>
             <a href="{{ url_for('user_active_bookings') }}" class="btn btn-outline-primary me-2">Active Bookings</a>
-            <a href="{{ url_for('user_history') }}" class="btn btn-outline-info me-2">Trekking History</a>
-            <a href="{{ url_for('user_profile') }}" class="btn btn-outline-secondary" style="color:rgb(27, 4, 49);">My Profile</a>     
+            <a href="{{ url_for('user_history') }}" class="btn btn-outline-secondary me-2">Trekking History</a>
+            <a href="{{ url_for('user_profile') }}" class="btn btn-outline-secondary" style="color:rgb(82, 12, 148);">My Profile</a>     
         </div>
     </div>
     <hr class="my-4">
@@ -19,11 +19,6 @@
         <button class="btn btn-dark ms-2" type="submit">Search</button>    
         </div>
     </form>
-    <!-- <style>
-        form{
-            margin-left: 52pc;
-        }
-    </style> -->
 </div>
     <div class="row mb-4">
         <h5 style="color:rgb(44, 170, 164)";> Available Treks</h1> 
@@ -51,7 +46,6 @@
                         <td>{{ trek.remaining_slots() }}</td>
                         <td>
                             <form action="{{ url_for('Book_trek', id=trek.trek_id) }}" method="POST">
-                                <input type="hidden" name="action" value="book">
                                 <button type="submit" class="btn btn-success">
                                     Book Now
                                 </button>
