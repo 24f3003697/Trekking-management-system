@@ -25,40 +25,43 @@
             </div>
         </div>
     </div>
-
-    <h4>My Assigned Treks</h4>
-    <table class="table table-bordered">
-    <thead class="table-dark">
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Location</th>
-            <th>Total Slots</th>
-            <th>Booked</th>
-            <th>Remaining</th>
-            <th>Status</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for trek in treks %}
-        <tr>
-            <td>{{ trek.trek_id }}</td>
-            <td>{{ trek.name }}</td>
-            <td>{{ trek.location }}</td>
-            <td>{{trek.slots }}</td>
-            <td>{{ trek.booked_slots() }}</td>
-            <td>{{ trek.remaining_slots() }}</td>
-            <td>{{ trek.status}}</td>
-            <td>
-                <a href="{{ url_for('manage_trek', trek_id=trek.trek_id) }}"
-                class="btn btn-primary btn-sm">
-                Manage
-            </a>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-    </table>
+    {% if treks %}
+        <h4>My Assigned Treks</h4>
+        <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Total Slots</th>
+                <th>Booked</th>
+                <th>Remaining</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trek in treks %}
+            <tr>
+                <td>{{ trek.trek_id }}</td>
+                <td>{{ trek.name }}</td>
+                <td>{{ trek.location }}</td>
+                <td>{{trek.slots }}</td>
+                <td>{{ trek.booked_slots() }}</td>
+                <td>{{ trek.remaining_slots() }}</td>
+                <td>{{ trek.status}}</td>
+                <td>
+                    <a href="{{ url_for('manage_trek', trek_id=trek.trek_id) }}"
+                    class="btn btn-primary btn-sm">
+                    Manage
+                </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+        {% else %}
+        <h1 style="color:rgb(43, 4, 80)">No Trek Assigned</h1>
+        {% endif %}
 </div>
 {% endblock %}

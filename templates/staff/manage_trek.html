@@ -23,6 +23,7 @@
                             <label for="status" class="form-label">Trek Status</label>
                             <select class="form-select" id="status" name="status" required>
                                 <option value="Open" {% if trek.status == 'Open' %}selected{% endif %}>Open</option>
+                                <option value="Ongoing" {% if trek.status == 'Ongoing' %}selected{% endif %}>Ongoing</option>
                                 <option value="Closed" {% if trek.status == 'Closed' %}selected{% endif %}>Closed</option>
                                 <option value="Completed" {% if trek.status == 'Completed' %}selected{% endif %}>Completed</option>
                             </select>
@@ -66,12 +67,16 @@
                         <td>{{ booking.user.email }}</td>
                         <td>{{ booking.user.phone_number }}</td>
                         <td>
-                            <span class="badge {% if booking.status == 'Booked' %}bg-success{% else %}bg-secondary{% endif %}">
+                            <span class="badge 
+                                {% if booking.status == 'Booked' %}bg-success
+                                {% elif booking.status == 'Ongoing' %}bg-warning text-dark
+                                {% elif booking.status == 'Completed' %}bg-primary
+                                {% else %}bg-secondary{% endif %}">
                                 {{ booking.status }}
                             </span>
                         </td>
                         <td>
-                            {% if booking.status == 'Booked' %}
+                            {% if booking.status in ['Booked', 'Ongoing'] %}
                             <form method="POST" action="{{ url_for('complete_booking', booking_id=booking.id) }}">
                                 <div class="input-group input-group-sm mb-1">
                                     <button type="submit" class="btn btn-success">Complete</button>

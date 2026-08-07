@@ -19,7 +19,52 @@
         <button class="btn btn-dark ms-2" type="submit">Search</button>    
         </div>
     </form>
-</div>
+    <div class="row justify-content-center my-3">
+        <div class="col-md-5 col-sm-6 mb-3">
+            <img src="{{ url_for('static', filename='img1.jpg') }}" class="img-fluid rounded w-100" style="height:250px; object-fit:cover;" alt="Trek image 1">
+        </div>
+        <div class="col-md-5 col-sm-6 mb-3">
+            <img src="{{ url_for('static', filename='img2.jpg') }}" class="img-fluid rounded w-100" style="height:250px; object-fit:cover;" alt="Trek image 2">
+        </div>
+    </div>
+    <div class="row justify-content-center my-3">
+        <div class="col-md-5 col-sm-6 mb-3">
+            <img src="{{ url_for('static', filename='img3.jpg') }}" class="img-fluid rounded w-100" style="height:250px; object-fit:cover;" alt="Trek image 1">
+        </div>
+        <div class="col-md-5 col-sm-6 mb-3">
+            <img src="{{ url_for('static', filename='img4.jpg') }}" class="img-fluid rounded w-100" style="height:250px; object-fit:cover;" alt="Trek image 2">
+        </div>
+    </div>
+    <div class="row mb-4">
+        <h5 style="color:rgb(44, 170, 164)";>Ongoing Treks</h1> 
+        <div>
+            <table class="table table-outlined-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Difficulty</th>
+                        <th>Duration</th>
+                        <th>start_date</th>
+                        <th>Slot Available</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trek in ongoing %}
+                    <tr>
+                        <td>{{ trek.name }}</td>
+                        <td>{{ trek.location}}</td>
+                        <td>{{ trek.difficulty_level }}</td>
+                        <td>{{ trek.duration }}</td>
+                        <td>{{ trek.start_date }}</td>
+                        <td>{{ trek.remaining_slots() }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>            
+        </div> 
+    </div>
     <div class="row mb-4">
         <h5 style="color:rgb(44, 170, 164)";> Available Treks</h1> 
         <div>
@@ -45,7 +90,7 @@
                         <td>{{ trek.start_date }}</td>
                         <td>{{ trek.remaining_slots() }}</td>
                         <td>
-                            <form action="{{ url_for('Book_trek', id=trek.trek_id) }}" method="POST">
+                            <form action="{{ url_for('book_cancel_trek', id=trek.trek_id) }}" method="POST">
                                 <button type="submit" class="btn btn-success">
                                     Book Now
                                 </button>
@@ -53,16 +98,11 @@
                         </td>
                     </tr>
                     {% endfor %}
-
                 </tbody>
-
             </table>
-            </div>
-            
+            </div>            
         </div> 
     </div>
-            
-        </div> 
-    </div>
+    
 </div>       
 {% endblock %}

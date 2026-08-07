@@ -7,13 +7,13 @@ login - Trekking
 {% block content %}
 <div class="container">
 <h1>Login</h1>
-<form method="post" class="mt-5">
+<form method="post" class="mt-5" autocomplete="off">
     <label for="email" class = "form-label">Email:
-    <input type="email" name="email" id="email" class = "form-control" placeholder="Email" required>
+    <input type="email" name="email" id="email" class = "form-control" placeholder="Email" autocomplete="new-password" required>
     </label>
     <br>
     <label for="password" class = "form-label">Password:
-    <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>    
+    <input type="password" name="password" id="password" class="form-control" placeholder="Password" autocomplete="new-password" required>    
     </label><br>
     <input type="submit" value="Login" class="btn btn-success">
 </form>

@@ -27,7 +27,7 @@
                 <td>{{ book.trek.duration }}</td>
                 <td>{{ book.date_of_booking.strftime('%Y-%m-%d') }}</td>
                 <td>
-                    <form action="{{ url_for('Book_trek', id=book.trek_id) }}" method="POST">
+                    <form action="{{ url_for('book_cancel_trek', id=book.trek_id) }}" method="POST">
                         <input type="hidden" name="action" value="cancel">
                         <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
                     </form>

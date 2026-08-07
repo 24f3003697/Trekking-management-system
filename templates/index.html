@@ -1,5 +1,5 @@
 {% extends "layout.html" %}
-{% block title %}Home - Trekking Management System{% endblock %}
+{% block title %}Welcome - Trekking Management System{% endblock %}
 
 {% block content %}
 <div class="container text-center mt-5">
@@ -7,23 +7,8 @@
         <div class="container py-5">
             <h1 class="display-5 fw-bold mb-4">Adventure Awaits, Let's Hit the Trails!</h1>
             <p class="col-md-8 mx-auto fs-4 text-muted">
-                {% if session.role == 'admin' %}
-                    Welcome back, Admin! Ready to organize and manage the next great expedition?
-                {% elif session.role == 'staff' %}
-                    Welcome back to the team! Your trekkers are counting on you for an amazing journey.
-                {% else %}
-                    Welcome back! Discover your next breathtaking adventure and book your slots today.
-                {% endif %}
+                Welcome to Trekking Management System. Discover your next breathtaking adventure, explore trails, and book your slots today.
             </p>
-            <div class="mt-5">
-                {% if session.role == 'admin' %}
-                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg px-4 gap-3">View Dashboard</a>
-                {% elif session.role == 'staff' %}
-                    <a href="{{ url_for('staff_dashboard') }}" class="btn btn-primary btn-lg px-4">View Dashboard</a>
-                {% else %}
-                    <a href="{{ url_for('user_dashboard')}}" class="btn btn-primary btn-lg px-4">View Dashboard</a>
-                {% endif %}
-            </div>
         </div>
     </div>
 </div>

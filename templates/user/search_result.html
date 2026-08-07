@@ -35,7 +35,7 @@
                 <td>{{ trek.difficulty_level }}</td>
                 <td>{{ trek.status }}</td>
                 <td>
-                    <form action="{{ url_for('Book_trek', id=trek.trek_id) }}" method="POST">
+                    <form action="{{ url_for('book_cancel_trek', id=trek.trek_id) }}" method="POST">
                         <input type="hidden" name="action" value="book">
                         <button type="submit" class="btn btn-success btn-sm">Book Now</button>
                     </form>
@@ -68,7 +68,7 @@
                 <td>{{ trek.difficulty_level }}</td>
                 <td>{{ trek.status }}</td>
                 <td>
-                    <form action="{{ url_for('Book_trek', id=trek.trek_id) }}" method="POST">
+                    <form action="{{ url_for('book_cancel_trek', id=trek.trek_id) }}" method="POST">
                         <input type="hidden" name="action" value="book">
                         <button type="submit" class="btn btn-success btn-sm">Book Now</button>
                     </form>
@@ -101,7 +101,7 @@
                 <td>{{ trek.difficulty_level }}</td>
                 <td>{{ trek.status }}</td>
                 <td>
-                    <form action="{{ url_for('Book_trek', id=trek.trek_id) }}" method="POST">
+                    <form action="{{ url_for('book_cancel_trek', id=trek.trek_id) }}" method="POST">
                         <input type="hidden" name="action" value="book">
                         <button type="submit" class="btn btn-success btn-sm">Book Now</button>
                     </form>
@@ -136,7 +136,7 @@
                 <td>{{ trek.difficulty_level }}</td>
                 <td>{{ trek.status }}</td>
                 <td>
-                    <form action="{{ url_for('Book_trek', id=trek.trek_id) }}" method="POST">
+                    <form action="{{ url_for('book_cancel_trek', id=trek.trek_id) }}" method="POST">
                         <input type="hidden" name="action" value="book">
                         <button type="submit" class="btn btn-success btn-sm">Book Now</button>
                     </form>

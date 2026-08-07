@@ -77,8 +77,12 @@
                 {% endif %}
                 </td>
                 <td>
-                    <a href="{{ url_for('approve_staff', user_id=user.id) }}" class="btn btn-success btn-sm">Approve</a>
-                    <a href="{{ url_for('reject_staff', user_id=user.id) }}" class="btn btn-danger btn-sm">Reject</a>
+                    <form action="{{ url_for('approve_staff', user_id=user.id) }}" method="POST">
+                        <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                    </form>
+                    <form action="{{ url_for('reject_staff', user_id=user.id) }}" method="POST">
+                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                    </form>
                 </td>  
             </tr>
             {% endfor %}
@@ -113,9 +117,13 @@
                 </td>
                 <td>
                     {% if user.is_blacklist %}
-                        <a href="{{ url_for('unblacklist', id=user.id) }}" class="btn btn-success btn-sm">Remove Blacklist</a>
+                        <form action="{{ url_for('unblacklist', id=user.id) }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-success btn-sm">Remove Blacklist</button>
+                        </form>
                     {% else %}
-                        <a href="{{ url_for('blacklist', id=user.id) }}" class="btn btn-danger btn-sm">Blacklist</a>
+                        <form action="{{ url_for('blacklist', id=user.id) }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-danger btn-sm">Blacklist</button>
+                        </form>
                     {% endif %}
                 </td>
             </tr>
